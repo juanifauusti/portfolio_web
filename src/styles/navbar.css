@@ -72,7 +72,7 @@
 .links li button {
   background: none;
   border: none;
-  font-family: inherit;
+  font-family: var(--font-navbar);
   text-decoration: none;
   color: var(--text-color);
   font-size: 1.05rem;
@@ -140,6 +140,9 @@
   cursor: pointer;
   gap: 5px;
   z-index: 2000;
+  background: transparent; 
+  border: none;
+  padding: 0; 
 }
 
 .hamburger span {
@@ -147,4 +150,52 @@
   height: 3px;
   background-color: var(--text-color);
   transition: 0.3s;
+}
+
+@media (max-width: 768px) {
+  .navbarContainer {
+    padding: 0 1rem;
+  }
+
+  .nav-right {
+    gap: 1rem;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .hamburger.open span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+
+  .hamburger.open span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .hamburger.open span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  .links {
+    position: fixed;
+    top: 80px;
+    left: -100%;
+    width: 100%;
+    height: calc(100vh - 80px);
+    background-color: var(--bg-color);
+    flex-direction: column;
+    justify-content: center;
+    gap: 3rem;
+    transition: left 0.4s ease-in-out;
+    z-index: 999;
+  }
+
+  .links.open {
+    left: 0;
+  }
+
+  .links li button {
+    font-size: 1.5rem;
+  }
 }

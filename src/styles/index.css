@@ -1,6 +1,9 @@
+@import url("https://fonts.googleapis.com/css2?family=Bakbak+One&family=Inter&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
+
 :root {
   --font-title: "Bakbak One", sans-serif;
-  --font-body: "IBM Plex Mono", sans-serif;
+  --font-body: "IBM Plex Mono", monospace;
+  --font-navbar: "Inter", sans-serif;
 
   --text-color: #f6f1f5;
   --secondary-text: #92a3bc;
@@ -40,7 +43,7 @@ h4,
 h5,
 h6 {
   font-family: var(--font-title);
-  font-weight: 700;
+  font-weight: 400;
   margin: 0;
 }
 

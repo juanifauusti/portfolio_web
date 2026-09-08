@@ -87,8 +87,9 @@ export const Navbar = () => {
         </div>
 
         <div className="nav-right">
-          <nav className={`nav-menu ${isOpen ? "open" : ""}`}>
-            <ul className="links">
+          <nav className="nav-menu">
+            {/* AQUÍ ESTÁ EL CAMBIO: La clase open se aplica a ul.links */}
+            <ul className={`links ${isOpen ? "open" : ""}`}>
               <li>
                 <button
                   className={activeLink === "hero" ? "active" : ""}

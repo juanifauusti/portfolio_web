@@ -3,5 +3,13 @@
     "home": "Inicio",
     "about": "Sobre mí",
     "projects": "Proyectos"
+  },
+  "hero": {
+    "greeting": "Hola, ",
+    "greeting2": " soy Juana",
+    "description": " Desarrolladora Frontend jr en continua formación, con base técnica en informática y experiencia en proyectos reales.",
+    "description2": "Interesada en seguir creciendo y crear interfaces claras, funcionales y centradas en el usuario.",
+    "cv": "Descargar CV",
+    "projects": "Proyectos ↓"
   }
 }

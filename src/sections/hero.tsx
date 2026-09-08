@@ -2,19 +2,83 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import "../styles/hero.css";
 import { Navbar } from "../components/navbar";
+import github from "../assets/icons/github.svg";
+import linkedin from "../assets/icons/in.svg";
+import wpp from "../assets/icons/wpp.svg";
+import mail from "../assets/icons/mail.svg";
+import hero from "../assets/images/hero.jpeg";
 
 export default function Hero() {
   const { t } = useTranslation("translation");
   const [visible, setVisible] = useState(false);
+
   useEffect(() => {
     setVisible(true);
   }, []);
 
   return (
     <section className={`hero ${visible ? "fade-in" : ""}`}>
-      {" "}
       <Navbar />
-      
+      <div className="hero-content">
+        <div className="hero-text-section">
+          <h1 className="hero-title">
+            <span className="hero-title-highlight">{t("hero.greeting")}</span>{t("hero.greeting2")}
+          </h1>
+
+          <div className="hero-description">
+            <p>{t("hero.description")}</p>
+            <p>{t("hero.description2")}</p>
+          </div>
+
+          <div className="hero-tech-stack">
+            <p>HTML & CSS • JavaScript • React • SQL • .NET • C#</p>
+          </div>
+
+          <div className="hero-actions">
+            <button className="btn-primary">{t("hero.cv")}</button>
+            <button className="btn-secondary">{t("hero.projects")}</button>
+          </div>
+
+          <div className="hero-socials">
+            <a
+              href="https://github.com/juanifauusti"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub"
+            >
+              <img src={github} alt="GitHub" />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/juanacalzada"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn"
+            >
+              <img src={linkedin} alt="LinkedIn" />
+            </a>
+            <a
+              href="https://wa.me/5491166144123?text=Hola%2C%20vengo%20de%20tu%20portfolio%20y%20me%20gustar%C3%ADa%20contactarte"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="WhatsApp"
+            >
+              <img src={wpp} alt="WhatsApp" />
+            </a>
+            <a href="mailto:juanacalzada01@gmail.com" aria-label="Email">
+              <img src={mail} alt="Email" />
+            </a>
+          </div>
+        </div>
+
+        <div className="hero-image-section">
+          <img
+            src={hero}
+            alt="Ilustración de Juana programando"
+            className="hero-avatar"
+          />
+          <h2 className="hero-subtitle">&lt; Frontend Developer /&gt;</h2>
+        </div>
+      </div>
     </section>
   );
 }

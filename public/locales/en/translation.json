@@ -3,5 +3,13 @@
     "home": "Home",
     "about": "About Me",
     "projects": "Projects"
+  },
+  "hero": {
+    "greeting": "Hi, ",
+    "greeting2": " I'm Juana",
+    "description": "Junior Frontend Developer in continuous training, with a technical background in computer science and experience in real-world projects.",
+    "description2": "Passionate about growing and creating clear, functional, and user-centered interfaces.",
+    "cv": "Download CV",
+    "projects": "Projects ↓"
   }
 }
