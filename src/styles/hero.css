@@ -1,6 +1,7 @@
 .hero {
   background-color: var(--bg-color);
   min-height: 100vh;
+  scroll-margin-top: 80px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -116,6 +117,7 @@
   flex-direction: column;
   gap: 1rem;
   max-width: 100%;
+  text-align: justify;
 }
 
 .hero-description p {
@@ -157,10 +159,13 @@
   font-size: 1rem;
   font-weight: 500;
   cursor: pointer;
+  text-decoration: none;
   display: flex;
   align-items: center;
   justify-content: center;
   line-height: 1;
+  box-shadow: rgba(146, 163, 188, 0.8)  0px 0px 4px;
+  
   transition:
     background-color 0.3s ease,
     transform 0.2s ease;
@@ -168,6 +173,7 @@
 
 .btn-primary {
   background-color: var(--button-color);
+  
 }
 
 .btn-secondary {
@@ -221,21 +227,34 @@
   gap: 1.5rem;
 }
 
+.hero-avatar-intro {
+  line-height: 0;
+}
+
 .hero-avatar {
   height: 350px;
   width: 500px;
   aspect-ratio: 1 / 1;
   border-radius: 30px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 0px 5px rgba(146, 163, 188, 1);
   object-fit: cover;
   transition:
     transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.6s ease;
 }
 
-.hero-avatar:hover {
-  transform: translateY(-6px) rotate(0.5deg);
+.hero.fade-in .hero-image-section .hero-avatar:hover {
+  animation: hero-avatar-hover 0.6s ease-out both;
   box-shadow: 0 14px 40px rgba(0, 0, 0, 0.32);
+}
+
+@keyframes hero-avatar-hover {
+  from {
+    transform: translateY(0) scale(1) rotate(0);
+  }
+  to {
+    transform: translateY(-8px) scale(1.03) rotate(0.5deg);
+  }
 }
 
 .hero-subtitle {

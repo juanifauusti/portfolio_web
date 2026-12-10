@@ -7,9 +7,58 @@
   "hero": {
     "greeting": "Hi, ",
     "greeting2": " I'm Juana",
-    "description": "Junior Frontend Developer in continuous training, with a technical background in computer science and experience in real-world projects.",
-    "description2": "Passionate about growing and creating clear, functional, and user-centered interfaces.",
+    "description": "A continuously learning Full Stack Developer with a technical background in Computer Science and experience working on real-world projects.",
+    "description2": "I'm passionate about growing as a developer and creating clear, functional, and user-centered interfaces.",
     "cv": "Download CV",
     "projects": "Projects ↓"
+  },
+  "about": {
+    "title": "About Me",
+    "profile_alt": "Profile of Juana Calzada",
+    "description": "I am a continuously learning Full Stack Developer with a technical background in Computer Science and experience working on real-world projects.",
+    "education": {
+      "before_degree": "I am currently studying",
+      "degree": "Computer Engineering",
+      "after_degree": "and graduated from a technical high school with a specialization in computer science. This foundation helped me develop a structured and solid approach to",
+      "problem_solving": "problem solving."
+    },
+    "experience": {
+      "before_highlights": "I have experience developing interfaces with a component-based structure, prioritizing",
+      "highlights": "reusability and organization",
+      "between_highlights": "of code and",
+      "responsive": "responsive"
+    },
+    "deployment": {
+      "highlight": "Experience",
+      "text": "in implementation, visual testing, and deployment processes."
+    },
+    "services": {
+      "title": "Services",
+      "previous": "Previous service",
+      "next": "Next service",
+      "select": "Select service",
+      "go_to": "Go to service",
+      "cards": {
+        "0": {
+          "title": "Frontend Development",
+          "subtitle": "Modern & functional interfaces",
+          "description": "Development of dynamic, responsive and user-centered web interfaces using React, Next.js, TypeScript and JavaScript.",
+          "technologies": "React · Next.js · TypeScript · CSS"
+        },
+        "1": {
+          "title": "Backend Development",
+          "subtitle": "Business logic & system integration",
+          "description": "Development of business logic, REST APIs and database integrations to build robust and scalable applications.",
+          "technologies": "C# · .NET · Node.js · SQL Server"
+        },
+        "2": {
+          "title": "Project Management",
+          "subtitle": "Team coordination & project organization",
+          "description": "Planning, tracking and coordinating tasks throughout the software development process, applying agile methodologies to improve workflows, collaboration and project delivery.",
+          "technologies": "Scrum · Trello · GitHub · SDLC"
+        }
+      }
+    },
+    "technologies": "Technologies"
   }
 }

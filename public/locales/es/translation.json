@@ -7,9 +7,62 @@
   "hero": {
     "greeting": "Hola, ",
     "greeting2": " soy Juana",
-    "description": " Desarrolladora Frontend jr en continua formación, con base técnica en informática y experiencia en proyectos reales.",
-    "description2": "Interesada en seguir creciendo y crear interfaces claras, funcionales y centradas en el usuario.",
+    "description": " Desarrolladora Full Stack en continua formación, con base técnica en informática y experiencia en proyectos reales.",
+    "description2": "Me interesa seguir creciendo como desarrolladora y crear interfaces claras, funcionales y centradas en el usuario.",
     "cv": "Descargar CV",
     "projects": "Proyectos ↓"
+  },
+  "about": {
+    "title": "Sobre mí",
+    "profile_alt": "Perfil de Juana Calzada",
+    "description": "Soy una desarrolladora Full Stack en continua formación, con base técnica en informática y experiencia en proyectos reales. Me interesa seguir creciendo como desarrolladora y crear interfaces claras, funcionales y centradas en el usuario.",
+    "education": {
+      "before_degree": "Actualmente curso",
+      "degree": "Ingeniería en Informática",
+      "after_degree": "y me gradué de un colegio técnico con orientación en informática. Esta base me permitió desarrollar una mirada estructurada y sólida para la",
+      "problem_solving": "resolución de problemas."
+    },
+    "experience": {
+      "before_highlights": "Tengo experiencia en desarrollo de interfaces mediante una estructura basada en componentes, priorizando;",
+      "highlights": "reutilización, organización",
+      "between_highlights": "del código y adaptación",
+      "responsive": "responsive"
+    },
+    "deployment": {
+      "highlight": "Experiencia",
+      "text": "en implementación, testing visual y procesos de despliegue."
+    },
+    "services": {
+      "title": "Servicios",
+      "previous": "Servicio anterior",
+      "next": "Servicio siguiente",
+      "select": "Seleccionar servicio",
+      "go_to": "Ir al servicio",
+      "cards": {
+        "0": {
+          "title": "Desarrollo Frontend",
+          "subtitle": "Interfaces modernas y funcionales",
+          "description": "Desarrollo de interfaces web dinámicas, responsive y centradas en el usuario, utilizando React, Next.js, TypeScript y JavaScript.",
+          "technologies": "React · Next.js · TypeScript · CSS"
+        },
+        "1": {
+          "title": "Desarrollo Backend",
+          "subtitle": "Lógica e integración de sistemas",
+          "description": "Desarrollo de lógica de negocio, APIs REST e integración con bases de datos para crear aplicaciones robustas y escalables.",
+          "technologies": "C# · .NET · Node.js · SQL Server"
+        },
+        "2": {
+          "title": "Gestión de Proyectos",
+          "subtitle": "Organización y coordinación de equipos",
+          "description": "Planificación, seguimiento y coordinación de tareas durante el desarrollo de proyectos, aplicando metodologías ágiles para optimizar tiempos, procesos y trabajo colaborativo.",
+          "technologies": "Scrum · Trello · GitHub · SDLC"
+        }
+      }
+    },
+    "technologies": "Tecnologías",
+    "skills": {
+      "title": "Habilidades",
+      "description": "Tengo experiencia trabajando con tecnologías como React, Node.js, Express, MongoDB y SQL. También tengo conocimientos en HTML, CSS y JavaScript. Me gusta aprender nuevas tecnologías y mejorar mis habilidades constantemente."
+    }
   }
 }

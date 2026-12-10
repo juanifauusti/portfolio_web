@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import "../styles/hero.css";
-import { Navbar } from "../components/navbar";
 import github from "../assets/icons/github.svg";
 import linkedin from "../assets/icons/in.svg";
 import wpp from "../assets/icons/wpp.svg";
@@ -17,8 +16,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className={`hero ${visible ? "fade-in" : ""}`}>
-      <Navbar />
+    <section id="hero" className={`hero ${visible ? "fade-in" : ""}`}>
       <div className="hero-content">
         <div className="hero-text-section">
           <h1 className="hero-title">
@@ -35,7 +33,9 @@ export default function Hero() {
           </div>
 
           <div className="hero-actions">
-            <button className="btn-primary">{t("hero.cv")}</button>
+            <a className="btn-primary" href="/JuanaCalzada-CV.pdf" download="JuanaCalzada-CV.pdf">
+              {t("hero.cv")}
+            </a>
             <button className="btn-secondary">{t("hero.projects")}</button>
           </div>
 
@@ -71,11 +71,13 @@ export default function Hero() {
         </div>
 
         <div className="hero-image-section">
-          <img
-            src={hero}
-            alt="Ilustración de Juana programando"
-            className="hero-avatar"
-          />
+          <div className="hero-avatar-intro">
+            <img
+              src={hero}
+              alt="Ilustración de Juana programando"
+              className="hero-avatar"
+            />
+          </div>
           <h2 className="hero-subtitle">&lt; Frontend Developer /&gt;</h2>
         </div>
       </div>

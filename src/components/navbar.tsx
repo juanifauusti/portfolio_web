@@ -62,13 +62,46 @@ export const Navbar = () => {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [isOpen]);
 
+  useEffect(() => {
+    if (location.pathname !== "/") {
+      setActiveLink("projects");
+      return;
+    }
+
+    const hero = document.getElementById("hero");
+    const about = document.getElementById("aboutMe");
+
+    if (!hero || !about) {
+      return;
+    }
+
+    const updateActiveLink = () => {
+      const marker = window.scrollY + 160;
+      setActiveLink(marker >= about.offsetTop ? "aboutMe" : "hero");
+    };
+
+    updateActiveLink();
+    window.addEventListener("scroll", updateActiveLink, { passive: true });
+    window.addEventListener("resize", updateActiveLink);
+
+    return () => {
+      window.removeEventListener("scroll", updateActiveLink);
+      window.removeEventListener("resize", updateActiveLink);
+    };
+  }, [location.pathname, location.hash]);
+
   const handleNavClick = (sectionId: string) => {
     setIsOpen(false);
     setActiveLink(sectionId);
+
+    if (sectionId === "projects") {
+      navigate("/projects");
+      return;
+    }
+
     if (location.pathname === "/") {
-      document
-        .getElementById(sectionId)
-        ?.scrollIntoView({ behavior: "smooth" });
+      const section = document.getElementById(sectionId);
+      section?.scrollIntoView({ behavior: "smooth", block: "start" });
     } else {
       navigate(`/#${sectionId}`);
     }
@@ -88,7 +121,6 @@ export const Navbar = () => {
 
         <div className="nav-right">
           <nav className="nav-menu">
-            {/* AQUÍ ESTÁ EL CAMBIO: La clase open se aplica a ul.links */}
             <ul className={`links ${isOpen ? "open" : ""}`}>
               <li>
                 <button

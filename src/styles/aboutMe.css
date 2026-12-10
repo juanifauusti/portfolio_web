@@ -1,227 +1,298 @@
-.about-me {
-  min-height: 100vh;
-  padding: 0 8%;
+.about-section {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 60px;
-  opacity: 0;
-  transform: translateY(60px);
-  transition:
-    opacity 0.8s ease,
-    transform 0.8s ease;
-}
-
-.fade-in-total {
-  animation: fadeUp 0.8s ease forwards;
-}
-
-.about-me h1,
-h2 {
-  font-size: 30px;
-  font-weight: 600;
-  align-self: center;
-}
-
-.about-me h2 {
-  margin-top: -30px;
-  font-size: 26px;
-}
-
-.aboutmeContainer {
-  display: flex;
-  align-items: stretch;
-  gap: 30px;
-  background-color: var(--card-bg);
-  border-radius: 40px;
-  margin-top: -30px;
-}
-
-.profile-pic {
-  width: 320px;
-  min-height: 100%;
-  object-fit: cover;
-  border-top-left-radius: 40px;
-  border-bottom-left-radius: 40px;
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
-  transition: transform 0.3s ease;
-}
-
-.profile-pic:hover {
-  transform: scale(1.03);
-}
-
-.aboutmeText {
-  max-width: 450px;
-}
-
-.aboutmeText p {
-  font-size: 16px;
-  line-height: 1.8;
-}
-
-.techCarousel {
-  display: flex;
   align-items: center;
-  justify-content: center;
-  margin-top: -30px;
-  gap: 10px;
+  scroll-margin-top: 80px;
+  padding: 0 clamp(1.25rem, 5vw, 5rem);
+  box-sizing: border-box;
+  background-color: var(--bg-color);
+  color: var(--text-color);
 }
 
-.arrow {
-  background: none;
-  border: none;
-  color: var(--button-bg);
-  font-size: 24px;
-  cursor: pointer;
-  transition: transform 0.2s;
-  -webkit-tap-highlight-color: transparent;
-  outline: none;
+.section-title {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 40px;
+  margin-top: 0px;
+  text-align: center;
+  letter-spacing: 0.5px;
+  font-family: var(--font-title);
 }
 
-.arrow:hover {
-  transform: scale(1.02);
+.about-container {
+  display: flex;
+  flex-direction: row;
+  gap: 40px;
+  width: 100%;
+  max-width: 1100px;
+  align-items: center;
+  margin-bottom: 40px;
 }
 
-.techContainer {
-  height: 80px;
+.image-wrapper {
+  flex-shrink: 0;
+}
+
+.profile-image {
   width: 300px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 0 5px rgba(146, 163, 188, 1);
+}
+
+.light .profile-image {
+  box-shadow: 0 8px 24px rgba(109, 40, 217, 0.14);
+}
+
+.about-text {
+  line-height: 1.6;
+  color: var(--text-color);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  font-family: var(--font-navbar);
+  font-size: 18px;
+}
+
+.about-text p {
+  font-family: var(--font-navbar);
+  text-align: justify;
+  font-weight: 600;
+}
+
+.highlight {
+  color: var(--secondary-text); 
+  font-weight: 600;
+  font-family: var(--font-navbar);
+  text-align: justify;
+}
+
+.services-carousel {
+  position: relative;
+  width: 100%;
+  max-width: 1000px;
+  margin-bottom: 40px;
+}
+
+.services-container {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr) minmax(0, 0.85fr);
+  gap: 24px;
+  align-items: center;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.service-card {
+  background-color: rgba(62, 40, 84, 1); 
+  border-radius: 10px;
+  padding: 24px 18px;
+  width: 100%;
+  min-height: 120px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-sizing: border-box;
+  box-shadow: 0 4px 12px rgba(89, 64, 111, 1);
+}
+
+.service-card h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.service-subtitle {
+  color: #9381b8;
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+
+.service-card.highlighted {
+  background-color: rgba(62, 40, 84, 1);
+  border: 2px solid rgba(154, 114, 176, 1);
+  min-height: 150px;
+  padding: 28px 20px;
+  box-shadow: 0 8px 24px rgba(89, 64, 111, 1);
+}
+
+.service-description {
+  margin-top: 15px;
+  font-size: 0.75rem;
+  color: #c4b5db;
+  line-height: 1.5;
+}
+
+.service-technologies {
+  margin-top: auto;
+  color: #9381b8;
+  font-size: 0.68rem;
+  line-height: 1.3;
+  letter-spacing: 0.2px;
+}
+
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--details);
+  border-radius: 50%;
+  background: var(--button-color);
+  color: var(--text-color);
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  transform: translateY(-50%);
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--card-bg);
-  border-radius: 40px;
-  cursor: pointer;
-  transition: transform 0.2s;
+  padding-bottom: 4px;
 }
 
-.techContainer:hover {
-  transform: scale(1.02);
+.carousel-arrow-left {
+  left: 0;
 }
 
-.tech-item {
-  color: var(--primary); 
-  font-size: 24px;
-  font-weight: 600;
-  transition: opacity 0.3s ease;
+.carousel-arrow-right {
+  right: 0;
 }
 
-.fade-in {
-  opacity: 1;
+.carousel-arrow:hover {
+  background: var(--second-button);
 }
 
-.fade-out {
-  opacity: 0;
-}
-
-.dots {
+.carousel-dots {
   display: flex;
   justify-content: center;
-  margin-top: 10px;
+  gap: 8px;
+  margin-top: 18px;
 }
 
-.dot {
-  width: 10px;
-  height: 10px;
-  background-color: var(--button-bg);
+.carousel-dots button {
+  width: 8px;
+  height: 8px;
+  border: 0;
   border-radius: 50%;
-  margin: -50px 5px 0;
+  background: #9381b8;
+  padding: 0;
   cursor: pointer;
-  transition: background-color 0.3s;
+  transition: width 0.2s ease, background-color 0.2s ease;
 }
 
-.dot.active {
-  background-color: var(--button-bg);
+.carousel-dots button.active {
+  width: 24px;
+  border-radius: 999px;
+  background: var(--details);
 }
 
-.dots button {
-  all: unset;
-  width: 10px;
-  height: 10px;
-  background-color: #ccc;
-  border-radius: 50%;
-  margin: -50px 5px 0;
-  cursor: pointer;
-  display: inline-block;
-  transition: background-color 0.3s;
+.light .service-card {
+  background-color: #eee8f5;
+  color: #24152f;
+  border: 1px solid #ddd1e9;
+  box-shadow: 0 8px 20px rgba(76, 29, 149, 0.12);
 }
 
-.dots button.active {
-  background-color: var(--button-bg);
+.light .service-card.highlighted {
+  background-color: #f4effa;
+  border: 2px solid var(--details);
+  box-shadow: 0 10px 28px rgba(109, 40, 217, 0.18);
 }
 
-@keyframes fadeUp {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.light .service-subtitle,
+.light .service-technologies {
+  color: #756887;
+}
+
+.light .service-description {
+  color: #5f536d;
+}
+
+.light .carousel-dots button {
+  background: #b8aac7;
+}
+
+.light .carousel-dots button.active {
+  background: var(--details);
+}
+
+.tech-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  width: 100%;
+  max-width: 800px;
+}
+
+.tech-box {
+  width: 70px;
+  height: 70px;
+  background-color: #140d29;
+  border: 1px solid #4a3671;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #e0e0e0;
+}
+
+.light .tech-box {
+  background-color: #eee8f5;
+  border-color: #d7c9e5;
+  color: #5f536d;
+  box-shadow: 0 4px 12px rgba(76, 29, 149, 0.1);
+}
+
+.light .tech-icon-content .tech-sub {
+  color: #756887;
+}
+
+.tech-icon-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.tech-icon-content svg {
+  width: 24px;
+  height: 24px;
+}
+
+.tech-icon-content .tech-title {
+  font-size: 0.55rem;
+  font-weight: bold;
+}
+
+.tech-icon-content .tech-sub {
+  font-size: 0.4rem;
+  font-weight: normal;
+  color: #9381b8;
 }
 
 @media (max-width: 768px) {
-  .about-me {
-    padding: 60px 5%;
-    gap: 40px;
-    min-height: auto; 
+  .services-container {
+    display: block;
+    max-width: 320px;
   }
 
-  .about-me h1 {
-    font-size: 28px;
-    margin-bottom: 0;
+  .service-card {
+    min-height: 140px;
   }
 
-  .aboutmeContainer {
-    flex-direction: column; 
-    text-align: center;
-    gap: 20px;
-    padding-bottom: 30px; 
-    margin-top: 0;
+  .service-card-side {
+    display: none;
   }
 
-  .profile-pic {
-    width: 100%; 
-    height: 250px;
-    border-radius: 40px 40px 0 0; 
-    border-bottom-left-radius: 0;
+  .carousel-arrow-left {
+    left: 8px;
   }
 
-  .aboutmeText {
-    max-width: 90%;
-    padding: 0 15px;
-  }
-
-  .aboutmeText p {
-    font-size: 15px;
-    line-height: 1.6;
-  }
-
-  .about-me h2 {
-    margin-top: 10px;
-    font-size: 24px;
-  }
-
-  .techCarousel {
-    margin-top: 0;
-    width: 100%;
-  }
-
-  .techContainer {
-    width: 200px; 
-    height: 60px;
-  }
-
-  .tech-item {
-    font-size: 18px; 
-  }
-
-  .arrow {
-    font-size: 20px;
-  }
-
-  .dots {
-    margin-top: 20px;
-  }
-
-  .dot, .dots button {
-    margin: 0 5px; 
+  .carousel-arrow-right {
+    right: 8px;
   }
 }

@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { Analytics } from "@vercel/analytics/react";
 import { Navbar } from "./components/navbar";
 import Hero from "./sections/hero";
+import AboutMe from "./sections/aboutMe";
 import ProjectDetail from "./pages/projectDetail";
 import AllProjects from "./pages/allProjects";
 
@@ -10,6 +11,7 @@ function Home() {
   return (
     <div className="app-container">
       <Hero />
+      <AboutMe />
     </div>
   );
 }
