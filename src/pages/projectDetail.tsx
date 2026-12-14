@@ -6,71 +6,137 @@ import { useTranslation } from "react-i18next";
 export default function ProjectDetail() {
   const { id } = useParams<{ id: string }>();
   const project = projectList.find((p) => p.id === id);
-
   const { t } = useTranslation(["projects", "translation"]);
 
   if (!project) return <h1>{t("translation:project_detail.not_found")}</h1>;
 
+  const rawTitle = t(`projects:${project.id}.title`);
+  const explicitSubtitle = t(`projects:${project.id}.subtitle`, {
+    defaultValue: "",
+  });
+  const displayTitle = explicitSubtitle
+    ? `${rawTitle} - ${explicitSubtitle}`
+    : rawTitle;
+  const shortTitle = explicitSubtitle ? rawTitle : rawTitle.split(" - ")[0];
+
+  const galleryImages = Array.isArray(project.image)
+    ? project.image
+    : [project.image];
+
+  const hasCarousel = galleryImages.length > 1;
+  const mainImage = galleryImages[0];
+  const extraImages = galleryImages.slice(1);
+
+  const qaDescription = t(`projects:${project.id}.QADescription`, {
+    defaultValue: "",
+  });
+
   return (
     <div className="project-detail fade-in">
-      <Link to="/projects" className="back-link">
-        {t("translation:project_detail.back")}
-      </Link>
+      <nav className="detail-breadcrumb" aria-label="Breadcrumb">
+        <Link to="/" className="breadcrumb-back">
+          ← {t("translation:project_detail.back", { defaultValue: "Back" })}
+        </Link>
+        <Link to="/projects" className="breadcrumb-link">
+          {t("translation:navbar.projects")}
+        </Link>
+        <span className="breadcrumb-sep">→</span>
+        <span className="breadcrumb-current">{shortTitle}</span>
+      </nav>
 
-      <img
-        src={project.image}
-        alt={t(`projects:${project.id}.title`)}
-        className="detail-image"
-      />
+      {hasCarousel ? (
+        <div className="detail-gallery has-carousel">
+          <div className="detail-main-card">
+            <img
+              src={mainImage}
+              alt={shortTitle}
+              className="detail-main-image"
+              draggable={false}
+            />
+          </div>
 
-      <div className="detail-header">
-        <h1>{t(`projects:${project.id}.title`)}</h1>
-        <p className="detail-date">{t(`projects:${project.id}.date`)}</p>
-        <p className="detail-description">
-          {t(`projects:${project.id}.description`)}
-        </p>
-      </div>
+          <div className="detail-marquee-viewport">
+            <div className="detail-marquee-track">
+              {[...extraImages, ...extraImages].map((imgSrc, index) => (
+                <div key={index} className="detail-gallery-item">
+                  <img
+                    src={imgSrc}
+                    alt={`${shortTitle} ${(index % extraImages.length) + 2}`}
+                    className="detail-image"
+                    draggable={false}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div className="detail-gallery single-image">
+          <div className="detail-gallery-item">
+            <img
+              src={mainImage}
+              alt={shortTitle}
+              className="detail-image"
+              draggable={false}
+            />
+          </div>
+        </div>
+      )}
 
-      <div className="project-actions">
-        {project.live && (
-          <a
-            href={
-              project.live.startsWith("http")
-                ? project.live
-                : `https://${project.live}`
-            }
-            target="_blank"
-            rel="noopener noreferrer"
-            className="external-btn"
-          >
-            {t("translation:project_detail.go_live")}
-          </a>
-        )}
+      <div className="detail-hero-grid">
+        <div className="detail-header">
+          <h1>{displayTitle}</h1>
+          <p className="detail-date">{t(`projects:${project.id}.date`)}</p>
+          <p className="detail-description">
+            {t(`projects:${project.id}.description`)}
+          </p>
 
-        {project.github && (
-          <a
-            href={project.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="download-btn"
-          >
-            {t("translation:project_detail.view_github")}
-          </a>
-        )}
+          <div className="project-actions">
+            {project.live && (
+              <a
+                href={
+                  project.live.startsWith("http")
+                    ? project.live
+                    : `https://${project.live}`
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                className="external-btn"
+              >
+                {t("translation:project_detail.go_live")}
+              </a>
+            )}
 
-        {project.downloadUrl && (
-          <a href={project.downloadUrl} download className="download-btn">
-            {t("translation:project_detail.download_docs")}
-          </a>
-        )}
-      </div>
+            {project.github && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="download-btn"
+              >
+                {t("translation:project_detail.view_github")}
+              </a>
+            )}
 
-      <div className="technologies">
-        {project.technologies.map((tech) => (
-          <span key={tech} className="tech-tag">
-            {tech}
-          </span>
-        ))}
+            {project.downloadUrl && (
+              <a href={project.downloadUrl} download className="download-btn">
+                {t("translation:project_detail.download_docs")}
+              </a>
+            )}
+          </div>
+        </div>
+
+        <div className="detail-technologies">
+          {project.technologies.map((tech, index) => (
+            <span
+              key={tech}
+              className="detail-tech-badge"
+              style={{ animationDelay: `${index * 0.35}s` }}
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
       </div>
 
       <div className="detail-content">
@@ -102,14 +168,14 @@ export default function ProjectDetail() {
           <p>{t(`projects:${project.id}.challenges`)}</p>
         </section>
 
-        {t(`projects:${project.id}.QADescription`) && (
+        {qaDescription && (
           <section className="qa-section">
             <h2>
               {t("translation:project_detail.qa_title", {
                 defaultValue: "Estrategia de Calidad & QA",
               })}
             </h2>
-            <p>{t(`projects:${project.id}.QADescription`)}</p>
+            <p>{qaDescription}</p>
             <ul>
               {(
                 t(`projects:${project.id}.QAPoints`, {

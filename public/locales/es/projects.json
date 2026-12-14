@@ -1,84 +1,102 @@
 {
-    "tosty": {
-        "title": "Tosty - Aplicación móvil",
-        "date": "Marzo 2025 - Actualidad",
-        "description": "Aplicación que busca la reducción del tiempo de pantalla con una experiencia lúdica.",
-        "problem": "El uso compulsivo de dispositivos genera estrés, ansiedad y deterioros en la capacidad de atención y regulación emocional, especialmente en adolescentes.",
-        "solution": "Un sistema basado en la autorregulación y gamificación donde el bienestar de una mascota virtual depende estrictamente del cumplimiento de los límites de tiempo establecidos por el usuario.",
-        "features": [
-            "Mascota virtual con estados de salud visuales",
-            "Seguimiento de uso en tiempo real mediante módulos nativos",
-            "Sistema de economía interna con monedas, tienda y skins",
-            "Misiones diarias, logros y sistema de rachas",
-            "Funcionalidad social para misiones conjuntas con amigos",
-            "Historial de uso detallado en calendario",
-            "Notificaciones recordatorias de límites"
-        ],
-        "challenges": "Los mayores desfios tuvieron que ver con la utilización del segundo plano sin afectar el rendimiento de la aplicación, con la implementación del trackeo de uso del celular y encontrar una estetica que fuera atractiva, única y amigable.",
-        "QADescription": "Para garantizar la estabilidad de Tosty, lideré el proceso de validación técnica asegurando que cada funcionalidad responda a los criterios de aceptación definidos en el roadmap.",
-        "QAPoints": [
-            "API Testing: Validación de endpoints y flujos de datos mediante Postman para asegurar la integridad de la comunicación entre frontend y backend.",
-            "Pruebas Funcionales: Ejecución de planes de prueba manuales sobre componentes críticos de la aplicación móvil y web.",
-            "Análisis de Logs: Monitoreo de la consola y herramientas de desarrollador para la detección y depuración proactiva de errores de lógica.",
-            "Validación de Requerimientos: Control sistemático del progreso del proyecto frente a los hitos del roadmap técnico."
-        ]
-    },
-    "porlasfamilias": {
-        "title": "Landing Page - Proyecto Freelance",
-        "date": "Febrero 2026 - Actualidad",
-        "description": "Landing page profesional para una consultora enfocada en la captación de clientes y presencia digital.",
-        "problem": "La consultora carecía de una plataforma digital para centralizar sus servicios, presentar a su equipo profesional y brindar confianza a familias en procesos legales complejos.",
-        "solution": "Desarrollo de una interfaz moderna y empática que organiza las categorías de intervención, presenta perfiles profesionales detallados y facilita el contacto directo mediante formularios integrados.",
-        "features": [
-            "Diseño responsivo optimizado",
-            "Sección interactiva de servicios",
-            "Navegación intuitiva con enfoque en la experiencia del usuario",
-            "Modales interactivos para información detallada"
-        ],
-        "challenges": "El mayor desafío fue equilibrar una estética moderna con la sobriedad y confianza que requiere un servicio de asesoría familiar, además de asegurar una adaptabilidad perfecta en todos los dispositivos.",
-        "QADescription": "El enfoque de QA en este proyecto fue garantizar una experiencia de usuario impecable y una navegación fluida, asegurando que la landing page cumpla con los estándares de diseño y accesibilidad.",
-        "QAPoints": [
-            "Cross-Browser Testing: Verificación de la visualización y funcionalidad en diferentes navegadores.",
-            "Responsive Testing: Validación del maquetado en múltiples resoluciones y dispositivos móviles.",
-            "Pruebas de Usabilidad: Evaluación del flujo de navegación para garantizar que el usuario llegue a la información clave sin fricciones.",
-            "Visual Regression: Aseguramiento de que la implementación final coincida exactamente con los diseños de Figma."
-        ]
-    },
-    "task-management": {
-        "title": "Task Management App",
-        "date": "Marzo 2026",
-        "description": "Proyecto Full Stack desarrollado para demostrar competencia técnica en la integración de un ecosistema moderno de .NET y React.",
-        "problem": "La necesidad de validar la arquitectura de una SPA conectada a un backend robusto, manejando operaciones asincrónicas, persistencia real y despliegue en entornos productivos distintos.",
-        "solution": "Desarrollo de una API RESTful con ASP.NET Core y Entity Framework, integrada con una base de datos PostgreSQL en Supabase. El frontend en React gestiona el estado de forma eficiente para ofrecer una experiencia fluida.",
-        "features": [
-            "Gestión completa de tareas (Crear, Leer, Actualizar, Eliminar)",
-            "Implementación de arquitectura limpia en el backend",
-            "Filtros dinámicos por estado de tarea (Pendientes y Completadas)",
-            "Interfaz de usuario moderna, responsiva y minimalista con enfoque en UX",
-            "Consumo de API asincrónica con Axios",
-            "Base de datos relacional integrada con Entity Framework Core"
-        ],
-        "challenges": "Los principales desafíos incluyeron la configuración de CORS para la comunicación segura entre Vercel y Render, y la orquestación de migraciones automáticas en un entorno de base de datos PostgreSQL en la nube."
-    },
-    "chatbot": {
-        "title": "Asistente IA con contexto de un website",
-        "date": "Marzo 2026",
-        "description": "Chatbot inteligente diseñado para integrarse en sitios web, capaz de responder preguntas específicas basadas en el contenido proporcionado sobre el sitio mediante búsqueda semántica.",
-        "problem": "Los modelos de IA genéricos suelen alucinar o no conocer datos específicos de un negocio. Se necesitaba una forma de que el asistente respondiera solo con información real y actualizada del cliente.",
-        "solution": "Implementé un sistema RAG utilizando C# y la API de Cohere. El sistema pre-procesa el contenido del sitio en 'chunks' vectorizados y busca el fragmento más relevante mediante Similitud de Coseno antes de generar la respuesta final.",
-        "features": [
-            "Búsqueda semántica",
-            "Integración fluida con base de datos en Supabase",
-            "Widget ligero en HTML/JavaScript nativo para fácil utilización",
-            "Arquitectura escalable desplegada en Render"
-        ],
-        "challenges": "El mayor desafío fue la migración técnica del motor de IA de Gemini a Cohere a mitad del desarrollo, lo que implicó reescribir la lógica de normalización de vectores, ajustar los prompts del sistema (preambles) y asegurar que el widget de frontend mantuviera una latencia baja tras el cambio de infraestructura.",
-        "QADescription": "En un sistema de IA, el QA es crítico. Mi labor fue validar que el asistente no 'alucine' y que la búsqueda semántica devuelva resultados precisos basados en el contexto real.",
-        "QAPoints": [
-            "Validación de Integridad de Datos: Pruebas sobre el motor de búsqueda vectorial para asegurar la correcta recuperación de información.",
-            "Prompt Testing: Refinamiento y testeo de preámbulos para garantizar respuestas coherentes y seguras.",
-            "Pruebas de Integración: Validación de la conexión entre el widget de frontend y el backend en Render tras la migración de infraestructura.",
-            "Análisis de Latencia: Pruebas de performance para medir los tiempos de respuesta del modelo tras cambios en los parámetros de la IA."
-        ]
-    }
+  "tosty": {
+    "title": "Tosty",
+    "subtitle": "Aplicación móvil",
+    "date": "Marzo 2025 - Actualidad",
+    "description": "Aplicación móvil que promueve hábitos digitales saludables mediante una mascota virtual cuya evolución está vinculada al tiempo de uso del dispositivo.",
+    "problem": "El uso excesivo del celular puede afectar la concentración y dificultar la autorregulación del tiempo frente a la pantalla. Tosty busca abordar esta problemática mediante una experiencia interactiva que incentive hábitos de uso más conscientes.",
+    "solution": "Desarrollo de una aplicación basada en la gamificación y la autorregulación, donde los usuarios establecen límites de uso y cuidan una mascota virtual cuyo bienestar depende del cumplimiento de esos objetivos.",
+    "features": [
+      "Mascota virtual con diferentes estados visuales según los hábitos de uso",
+      "Seguimiento del tiempo de uso de aplicaciones",
+      "Configuración y seguimiento de límites de tiempo",
+      "Sistema de recompensas con monedas virtuales, tienda y skins",
+      "Misiones y logros para incentivar hábitos saludables",
+      "Funcionalidades sociales para interactuar y completar misiones con amigos",
+      "Notificaciones relacionadas con los límites y objetivos establecidos"
+    ],
+    "challenges": "Uno de los principales desafíos fue integrar el seguimiento del uso del dispositivo y gestionar la información necesaria para actualizar el estado de la mascota. También fue importante desarrollar una identidad visual atractiva y amigable que acompañara la propuesta de bienestar digital.",
+    "QADescription": "Participé en la validación funcional de la aplicación y sus servicios, verificando el comportamiento de las funcionalidades y la comunicación entre frontend y backend.",
+    "QAPoints": [
+      "API Testing: Validación de endpoints y respuestas mediante Postman.",
+      "Pruebas funcionales: Verificación de los principales flujos de navegación, límites de uso, misiones y recompensas.",
+      "Validación de datos: Comprobación de la persistencia y actualización de información en SQL Server.",
+      "Detección de errores: Identificación y seguimiento de inconsistencias durante las pruebas de la aplicación.",
+      "Validación de requerimientos: Seguimiento de funcionalidades y entregas en relación con los objetivos del proyecto."
+    ]
+  },
+  "porlasfamilias": {
+    "title": "Por las Familias",
+    "subtitle": "Desarrollo Web · Proyecto Freelance",
+    "date": "Marzo 2026 - Actualidad",
+    "description": "Desarrollo de un sitio web institucional para una consultora especializada en acompañamiento y asesoramiento a familias.",
+    "problem": "La consultora necesitaba fortalecer su presencia digital y contar con un espacio donde presentar sus servicios, dar a conocer a su equipo profesional y facilitar el contacto con potenciales clientes.",
+    "solution": "Desarrollo de un sitio web institucional con una interfaz clara y profesional, orientada a comunicar los servicios de la consultora y facilitar el acceso a la información y los canales de contacto.",
+    "features": [
+      "Diseño responsive adaptable a distintos dispositivos",
+      "Presentación y organización de servicios profesionales",
+      "Sección de presentación del equipo",
+      "Componentes interactivos y ventanas modales informativas",
+      "Integración de CMS para la gestión de contenidos",
+      "Optimización de metadatos y estructura SEO",
+      "Formularios y canales de contacto"
+    ],
+    "challenges": "El principal desafío fue encontrar un equilibrio entre una estética moderna y una comunicación visual profesional y cercana. También fue importante lograr una implementación fiel al diseño, mantener una navegación intuitiva y facilitar futuras actualizaciones de contenido.",
+    "QADescription": "Realicé pruebas y verificaciones para asegurar el correcto funcionamiento del sitio, su adaptación a distintos dispositivos y la consistencia entre el diseño y la implementación.",
+    "QAPoints": [
+      "Responsive Testing: Verificación de la visualización en diferentes resoluciones y dispositivos.",
+      "Cross-Browser Testing: Comprobación del funcionamiento y presentación en distintos navegadores.",
+      "Pruebas funcionales: Validación de enlaces, formularios, navegación y componentes interactivos.",
+      "Validación visual: Comparación de la implementación con los diseños de referencia en Figma.",
+      "SEO: Revisión de metadatos, sitemap y configuración para motores de búsqueda."
+    ]
+  },
+  "task-management": {
+    "title": "Task Management",
+    "subtitle": "Aplicación Web Full Stack",
+    "date": "Marzo 2026 - Actualidad",
+    "description": "Aplicación web Full Stack para la gestión de tareas, desarrollada como proyecto práctico para integrar tecnologías del ecosistema .NET y React.",
+    "problem": "La gestión de tareas requiere una herramienta que permita organizar actividades, consultar su estado y mantener la información actualizada mediante una interfaz sencilla y accesible.",
+    "solution": "Desarrollo de una aplicación con frontend en React y backend en ASP.NET Core. La comunicación se realiza mediante una API REST y la persistencia de datos se gestiona con Entity Framework Core y PostgreSQL.",
+    "features": [
+      "Gestión de tareas mediante operaciones CRUD",
+      "Creación, edición y eliminación de tareas",
+      "Visualización y filtrado de tareas según su estado",
+      "Persistencia de información en una base de datos relacional",
+      "Comunicación entre frontend y backend mediante API REST",
+      "Interfaz responsive con una navegación sencilla"
+    ],
+    "challenges": "Uno de los principales desafíos fue configurar la comunicación entre los distintos entornos de despliegue, especialmente la política CORS entre el frontend y el backend. También trabajé en la configuración de la conexión con PostgreSQL y en la gestión de migraciones mediante Entity Framework Core.",
+    "QADescription": "El proceso de validación se centró en comprobar las operaciones de gestión de tareas y la correcta comunicación entre los componentes de la aplicación.",
+    "QAPoints": [
+      "API Testing: Verificación de las operaciones CRUD y respuestas de los endpoints.",
+      "Pruebas funcionales: Validación de la creación, edición, eliminación y filtrado de tareas.",
+      "Validación de persistencia: Comprobación de que los cambios se reflejen correctamente en la base de datos.",
+      "Pruebas de integración: Verificación de la comunicación entre React y ASP.NET Core."
+    ]
+  },
+  "chatbot": {
+    "title": "Asistente IA",
+    "subtitle": "Chatbot Web · RAG",
+    "date": "Marzo 2026",
+    "description": "Prototipo de un asistente conversacional integrable en sitios web, capaz de responder consultas utilizando información específica del contenido proporcionado como contexto.",
+    "problem": "Los chatbots basados únicamente en modelos de lenguaje pueden generar respuestas imprecisas o no disponer de información específica sobre un sitio web o negocio. Se buscó desarrollar una alternativa que permitiera fundamentar las respuestas en información previamente proporcionada.",
+    "solution": "Implementación de un prototipo basado en arquitectura RAG (Retrieval-Augmented Generation), utilizando C# y la API de Cohere. El sistema procesa el contenido en fragmentos, genera embeddings y recupera información relevante mediante búsqueda por similitud para utilizarla como contexto en la generación de respuestas.",
+    "features": [
+      "Búsqueda semántica sobre contenido previamente procesado",
+      "Generación de respuestas contextualizadas mediante IA",
+      "Integración con servicios de Cohere",
+      "Persistencia de información y datos en Supabase",
+      "Widget de chat desarrollado con HTML y JavaScript",
+      "Backend desarrollado en C# y desplegado en Render"
+    ],
+    "challenges": "El principal desafío fue comprender e implementar el flujo de recuperación de información mediante embeddings y conectarlo con la generación de respuestas. También trabajé en la integración de la API de Cohere y en la adaptación del widget para comunicarse correctamente con el backend.",
+    "QADescription": "La validación del prototipo se enfocó en comprobar la recuperación de información relevante y la coherencia de las respuestas generadas a partir del contenido disponible.",
+    "QAPoints": [
+      "Pruebas de búsqueda semántica: Verificación de los resultados recuperados ante diferentes consultas.",
+      "Validación contextual: Comprobación de que las respuestas utilicen la información proporcionada como contexto.",
+      "Prompt Testing: Ajuste de instrucciones para mejorar la relevancia y coherencia de las respuestas.",
+      "Pruebas de integración: Verificación de la comunicación entre el widget, el backend y los servicios de IA."
+    ]
+  }
 }

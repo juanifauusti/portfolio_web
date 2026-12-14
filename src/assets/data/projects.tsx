@@ -1,12 +1,17 @@
-import tostyImage from "../../assets/images/tosty.png";
+import TostyImage from "../../assets/images/tosty.png";
 import consultoraLogo from "../../assets/images/consultora.jpg";
 import taskManager from "../../assets/images/taskManager.png";
 import chatbot from "../../assets/images/chatbot.png";
+import tosty1 from "../../assets/images/tosty1.jpeg";
+import tosty2 from "../../assets/images/tosty2.jpeg";
+import tosty3 from "../../assets/images/tosty3.jpeg";
+import tosty4 from "../../assets/images/tosty4.jpeg";
+import tosty5 from "../../assets/images/tosty5.jpeg";
 
 export interface Project {
   id: string;
   technologies: string[];
-  image: string;
+  image: string | string[];
   github?: string | null;
   live?: string | null;
   downloadUrl?: string | null;
@@ -23,7 +28,7 @@ export const projectList: Project[] = [
       "MongoDB",
       "Express.js",
     ],
-    image: tostyImage,
+    image: [TostyImage, tosty1, tosty2, tosty3, tosty4, tosty5],
     github: null,
     live: "www.tosty.online",
     downloadUrl: "/InformeTosty.pdf",
@@ -63,7 +68,7 @@ export const projectList: Project[] = [
       "Vercel",
     ],
     image: chatbot,
-    github: "https://github.com/juanifauusti/website-chatbot", 
+    github: "https://github.com/juanifauusti/website-chatbot",
     live: "https://website-chatbot-juana.vercel.app",
     downloadUrl: null,
   },

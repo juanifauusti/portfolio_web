@@ -70,6 +70,7 @@ export const Navbar = () => {
 
     const hero = document.getElementById("hero");
     const about = document.getElementById("aboutMe");
+    const projects = document.getElementById("projects");
 
     if (!hero || !about) {
       return;
@@ -77,7 +78,17 @@ export const Navbar = () => {
 
     const updateActiveLink = () => {
       const marker = window.scrollY + 160;
-      setActiveLink(marker >= about.offsetTop ? "aboutMe" : "hero");
+      const reachedBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 40;
+
+      if (projects && (marker >= projects.offsetTop || reachedBottom)) {
+        setActiveLink("projects");
+      } else if (marker >= about.offsetTop) {
+        setActiveLink("aboutMe");
+      } else {
+        setActiveLink("hero");
+      }
     };
 
     updateActiveLink();
@@ -93,11 +104,6 @@ export const Navbar = () => {
   const handleNavClick = (sectionId: string) => {
     setIsOpen(false);
     setActiveLink(sectionId);
-
-    if (sectionId === "projects") {
-      navigate("/projects");
-      return;
-    }
 
     if (location.pathname === "/") {
       const section = document.getElementById(sectionId);

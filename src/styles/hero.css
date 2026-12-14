@@ -92,12 +92,14 @@
   height: 3px;
   border-radius: 999px;
   background-color: var(--details);
-  box-shadow:
-    0 0 2px var(--details),
-    0 0 5px var(--details);
+  box-shadow: 0 0 4px 0 rgba(154, 114, 176, 0.8);
   transform: scaleX(0);
   transform-origin: left center;
   animation: draw-hero-underline 0.8s ease-out 0.3s forwards;
+}
+
+.light .hero-title-highlight::after {
+  box-shadow: 0 0 4px 0 rgba(62, 40, 84, 0.8);
 }
 
 @keyframes draw-hero-underline {
@@ -164,20 +166,29 @@
   align-items: center;
   justify-content: center;
   line-height: 1;
-  box-shadow: rgba(146, 163, 188, 0.8)  0px 0px 4px;
-  
+  box-shadow: 0 0 5px 0 rgba(146, 163, 188, 0.8);
   transition:
     background-color 0.3s ease,
-    transform 0.2s ease;
+    transform 0.2s ease,
+    box-shadow 0.3s ease;
 }
 
 .btn-primary {
   background-color: var(--button-color);
-  
 }
 
 .btn-secondary {
   background-color: var(--second-button);
+}
+
+.light .btn-primary {
+  color: #f6f1f5;
+  box-shadow: 0 0 5px 0 rgba(154, 114, 176, 1);
+}
+
+.light .btn-secondary {
+  color: #f6f1f5;
+  box-shadow: 0 0 5px 0 rgba(89, 64, 111, 1);
 }
 
 .btn-primary:hover,
@@ -198,13 +209,20 @@
   justify-content: center;
   width: 45px;
   height: 45px;
-  border: 1px solid var(--details);
+  background-color: var(--bg-color);
+  border: 1px solid var(--bg-color);
   border-radius: 50%;
   color: var(--text-muted);
   text-decoration: none;
   font-size: 0.9rem;
-  box-shadow: 0 0 2.5px var(--details);
+  box-shadow: 0 0 6px 0 rgba(146, 163, 188, 1);
   transition: all 0.3s ease;
+}
+
+.light .hero-socials a {
+  background-color: var(--bg-color);
+  border-color: var(--bg-color);
+  box-shadow: 0 0 6px 0 rgba(62, 40, 84, 1);
 }
 
 .hero-socials a:hover {
@@ -236,11 +254,15 @@
   width: 500px;
   aspect-ratio: 1 / 1;
   border-radius: 30px;
-  box-shadow: 0 0px 5px rgba(146, 163, 188, 1);
+  box-shadow: 0 0 4px 2.5px rgba(146, 163, 188, 1);
   object-fit: cover;
   transition:
     transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.6s ease;
+}
+
+.light .hero-avatar {
+  box-shadow: 0 0 4px 2.5px rgba(24, 13, 53, 1);
 }
 
 .hero.fade-in .hero-image-section .hero-avatar:hover {
@@ -263,6 +285,7 @@
   color: var(--secondary-text);
   margin: 0;
   letter-spacing: 1px;
+  text-shadow: 0 0 4px rgba(146, 163, 188, 0.4);
 }
 
 @media (max-width: 768px) {

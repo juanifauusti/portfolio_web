@@ -18,7 +18,7 @@ export default function Projects() {
           setVisible(true);
         }
       },
-      { threshold: 0.2 },
+      { threshold: 0.15 },
     );
 
     if (currentRef) {
@@ -34,45 +34,86 @@ export default function Projects() {
 
   return (
     <section
+      id="projects"
       ref={sectionRef}
       className={`projects ${visible ? "fade-in-total" : ""}`}
     >
-      <h1>{t("translation:projects_section.title")}</h1>
-      <p>{t("translation:projects_section.subtitle")}</p>
+      <div className="projects-header">
+        <h1 className="projects-title">
+          {t("translation:projects_section.title")}
+        </h1>
+        <p className="projects-subtitle">
+          {t("translation:projects_section.subtitle")}
+        </p>
+      </div>
 
-      <div className="projects-grid">
-        {projectList.slice(0, 2).map((project) => (
-          <div className="project-card" key={project.id}>
-            <img src={project.image} alt={t(`projects:${project.id}.title`)} />
-            <div className="card-content">
-              <h3>{t(`projects:${project.id}.title`)}</h3>
-              {t(`projects:${project.id}.date`)}
-              <p>{t(`projects:${project.id}.description`)}</p>
-              {project.technologies && (
-                <div className="project-tech">
-                  {project.technologies.map((tech) => (
-                    <span key={tech} className="tech-badge">
-                      {tech}
-                    </span>
-                  ))}
+      <div className="projects-list">
+        {projectList.slice(0, 2).map((project) => {
+          const fullTitle = t(`projects:${project.id}.title`);
+          const [splitTitle, splitSubtitle] = fullTitle.split(" - ");
+          const explicitSubtitle = t(`projects:${project.id}.subtitle`, {
+            defaultValue: "",
+          });
+          const mainTitle = explicitSubtitle ? fullTitle : splitTitle;
+          const subTitle = explicitSubtitle || splitSubtitle;
+
+          return (
+            <article className="project-card" key={project.id}>
+              <div className="project-info">
+                <h3 className="project-title">{mainTitle}</h3>
+                {subTitle && <span className="project-type">{subTitle}</span>}
+                <span className="project-date">
+                  {t(`projects:${project.id}.date`)}
+                </span>
+
+                {project.technologies && project.technologies.length > 0 && (
+                  <div className="project-tech">
+                    {project.technologies.map((tech, index) => (
+                      <span
+                        key={tech}
+                        className="tech-badge"
+                        style={{ animationDelay: `${index * 0.35}s` }}
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div className="project-visual">
+                <div className="project-image-wrapper">
+                  <img
+                    src={Array.isArray(project.image) ? project.image[0] : project.image}
+                    alt={mainTitle}
+                    className="project-image"
+                  />
                 </div>
-              )}
-              <Link to={`/projects/${project.id}`} className="btn">
-                {t("translation:projects_section.view_project")}
-              </Link>
-            </div>
-          </div>
-        ))}
+
+                <div className="project-footer">
+                  <p className="project-description">
+                    {t(`projects:${project.id}.description`)}
+                  </p>
+                  <Link
+                    to={`/projects/${project.id}`}
+                    className="project-btn"
+                  >
+                    {t("translation:projects_section.view_project")}
+                  </Link>
+                </div>
+              </div>
+            </article>
+          );
+        })}
       </div>
-      <div>
-        {projectList.length > 2 && (
-          <div>
-            <Link to="/projects" className="btn-primary">
-              {t("translation:projects_section.view_more")}
-            </Link>
-          </div>
-        )}
-      </div>
+
+      {projectList.length > 2 && (
+        <div className="projects-more">
+          <Link to="/projects" className="btn-primary">
+            {t("translation:projects_section.view_more")}
+          </Link>
+        </div>
+      )}
     </section>
   );
 }

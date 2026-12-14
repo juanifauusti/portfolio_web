@@ -15,13 +15,13 @@
 }
 
 .light {
-  --text-color: #1a1a1a;
-  --secondary-text: #6d28d9;
-  --shadow-blue: #c9a6ff;
-  --bg-color: #f8f9fa;
-  --button-color: #6d28d9;
-  --second-button: #4c1d95;
-  --details: #6d28d9;
+  --text-color: #180d35;
+  --secondary-text: #7d91b0;
+  --shadow-blue: #92a3bc;
+  --bg-color: #f6f1f5;
+  --button-color: #9a72b0;
+  --second-button: #59406f;
+  --details: #3e2854;
 }
 
 body {

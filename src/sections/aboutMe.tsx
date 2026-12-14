@@ -1,15 +1,15 @@
 import "../styles/aboutMe.css";
 import Me from "../assets/images/me.jpg";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-const iconModules = import.meta.glob("../assets/icons/tech/*", {
+const iconModules = import.meta.glob("../assets/icons/tech/*.svg", {
   eager: true,
   import: "default",
 }) as Record<string, string>;
 
 const getIcon = (fileName: string) =>
-  iconModules[`../assets/icons/${fileName}`] ?? "";
+  iconModules[`../assets/icons/tech/${fileName}`] ?? "";
 
 interface TechItem {
   name: string;
@@ -18,32 +18,40 @@ interface TechItem {
 }
 
 const TECHNOLOGIES: TechItem[] = [
-  { name: "React", category: "Frontend", icon: "react.svg" },
-  { name: "Next.js", category: "Framework", icon: "nextjs.svg" },
-  { name: "TypeScript", category: "Language", icon: "typescript.svg" },
-  { name: "JavaScript", category: "Language", icon: "javascript.svg" },
-  { name: "HTML5", category: "Markup", icon: "html.svg" },
-  { name: "CSS3", category: "Styling", icon: "css.svg" },
-  { name: "Tailwind", category: "CSS Framework", icon: "tailwind.svg" },
-  { name: "React Native", category: "Mobile", icon: "react-native.svg" },
-  { name: "Expo", category: "Mobile", icon: "expo.svg" },
-  { name: "C#", category: "Language", icon: "csharp.svg" },
-  { name: ".NET", category: "Backend", icon: "dotnet.svg" },
-  { name: "Node.js", category: "Runtime", icon: "nodejs.svg" },
-  { name: "SQL Server", category: "Database", icon: "sqlserver.svg" },
-  { name: "PostgreSQL", category: "Database", icon: "postgresql.svg" },
-  { name: "Git", category: "Version Control", icon: "git.svg" },
-  { name: "GitHub", category: "Platform", icon: "github.svg" },
-  { name: "Figma", category: "UI/UX Design", icon: "figma.svg" },
-  { name: "Sanity", category: "Headless CMS", icon: "sanity.svg" },
-  { name: "Vercel", category: "Deployment", icon: "vercel.svg" },
-  { name: "VS Code", category: "Code Editor", icon: "vscode.svg" },
+  { name: ".NET", category: "Backend", icon: "dotnet-icon.svg" },
+  { name: "C#", category: "Language", icon: "csharp-icon.svg" },
+  { name: "Canva", category: "Design", icon: "canva-icon.svg" },
+  { name: "Entity Framework", category: "Backend", icon: "entityFramework-icon.svg" },
+  { name: "Expo", category: "Mobile", icon: "expo-icon.svg" },
+  { name: "Express.js", category: "Backend", icon: "expressjs-icon.svg" },
+  { name: "Figma", category: "UI/UX Design", icon: "figma-icon.svg" },
+  { name: "Firebase", category: "Backend", icon: "firebase-icon.svg" },
+  { name: "GitHub", category: "Platform", icon: "github-icon.svg" },
+  { name: "HTML5", category: "Markup", icon: "html-icon.svg" },
+  { name: "JavaScript", category: "Language", icon: "javascript-icon.svg" },
+  { name: "MongoDB", category: "Database", icon: "mongoDB-icon.svg" },
+  { name: "Node.js", category: "Runtime", icon: "nodejs-icon.svg" },
+  { name: "PostgreSQL", category: "Database", icon: "postgreSQL-icon.svg" },
+  { name: "Powershell", category: "Scripting", icon: "powershell-icon.svg" },
+  { name: "Prisma", category: "ORM", icon: "prisma-icon.svg" },
+  { name: "Python", category: "Language", icon: "python-icon.svg" },
+  { name: "React", category: "Frontend", icon: "react-icon.svg" },
+  { name: "SQL Server", category: "Database", icon: "sql-icon.svg" },
+  { name: "Trello", category: "Productivity", icon: "trello-icon.svg" },
+  { name: "TypeScript", category: "Language", icon: "typescript-icon.svg" },
+  { name: "Vercel", category: "Deployment", icon: "vercel-icon.svg" },
+  { name: "Visual Studio", category: "Code Editor", icon: "visualstudio-icon.svg" },
+  { name: "Vite", category: "Build Tool", icon: "vite-icon.svg" },
+  { name: "VS Code", category: "Code Editor", icon: "vsCode-icon.svg" },
 ];
+
+const FIRST_ROW_TECH = TECHNOLOGIES.slice(0, 13);
+const SECOND_ROW_TECH = TECHNOLOGIES.slice(13);
 
 export default function AboutMe() {
   const { t } = useTranslation("translation");
-  const technologiesBoxes = Array.from({ length: 20 }, (_, i) => i);
   const [activeService, setActiveService] = useState(1);
+  const [isPaused, setIsPaused] = useState(false);
   const [touchStart, setTouchStart] = useState<number | null>(null);
 
   const services = [0, 1, 2];
@@ -58,11 +66,15 @@ export default function AboutMe() {
     setActiveService((current) => (current + 1) % services.length);
   };
 
-  const visibleServices = services.map((_, offset) => {
-    const index =
-      (activeService + offset - 1 + services.length) % services.length;
-    return { index };
-  });
+  useEffect(() => {
+    if (isPaused) return;
+
+    const interval = setInterval(() => {
+      setActiveService((current) => (current + 1) % services.length);
+    }, 4000);
+
+    return () => clearInterval(interval);
+  }, [isPaused, services.length]);
 
   const handleTouchEnd = (touchEnd: number) => {
     if (touchStart === null) return;
@@ -115,53 +127,57 @@ export default function AboutMe() {
           </p>
         </div>
       </div>
+
       <h2 className="section-title">{t("about.services.title")}</h2>
       <div
         className="services-carousel"
-        onTouchStart={(event) => setTouchStart(event.touches[0].clientX)}
-        onTouchEnd={(event) => handleTouchEnd(event.changedTouches[0].clientX)}
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+        onTouchStart={(event) => {
+          setIsPaused(true);
+          setTouchStart(event.touches[0].clientX);
+        }}
+        onTouchEnd={(event) => {
+          handleTouchEnd(event.changedTouches[0].clientX);
+          setIsPaused(false);
+        }}
       >
-        <button
-          className="carousel-arrow carousel-arrow-left"
-          type="button"
-          onClick={previousService}
-          aria-label={t("about.services.previous")}
-        >
-          ‹
-        </button>
+        <div className="services-stage" aria-live="polite">
+          {services.map((serviceIndex) => {
+            let positionClass = "is-center";
+            if (
+              serviceIndex ===
+              (activeService - 1 + services.length) % services.length
+            ) {
+              positionClass = "is-left";
+            } else if (serviceIndex === (activeService + 1) % services.length) {
+              positionClass = "is-right";
+            }
 
-        <div className="services-container" aria-live="polite">
-          {visibleServices.map((service, position) => (
-            <div
-              key={service.index}
-              className={`service-card ${
-                position === 1 ? "highlighted" : "service-card-side"
-              }`}
-            >
-              <h3>{t(`about.services.cards.${service.index}.title`)}</h3>
-              <span className="service-subtitle">
-                {t(`about.services.cards.${service.index}.subtitle`)}
-              </span>
-              {position === 1 && (
+            const isHighlighted = positionClass === "is-center";
+
+            return (
+              <div
+                key={serviceIndex}
+                onClick={() => !isHighlighted && setActiveService(serviceIndex)}
+                className={`service-card ${positionClass} ${
+                  isHighlighted ? "highlighted" : "service-card-side"
+                }`}
+              >
+                <h3>{t(`about.services.cards.${serviceIndex}.title`)}</h3>
+                <span className="service-subtitle">
+                  {t(`about.services.cards.${serviceIndex}.subtitle`)}
+                </span>
                 <p className="service-description">
-                  {t(`about.services.cards.${service.index}.description`)}
+                  {t(`about.services.cards.${serviceIndex}.description`)}
                 </p>
-              )}
-              <span className="service-technologies">
-                {t(`about.services.cards.${service.index}.technologies`)}
-              </span>
-            </div>
-          ))}
+                <span className="service-technologies">
+                  {t(`about.services.cards.${serviceIndex}.technologies`)}
+                </span>
+              </div>
+            );
+          })}
         </div>
-
-        <button
-          className="carousel-arrow carousel-arrow-right"
-          type="button"
-          onClick={nextService}
-          aria-label={t("about.services.next")}
-        >
-          ›
-        </button>
 
         <div className="carousel-dots" aria-label={t("about.services.select")}>
           {services.map((_, index) => (
@@ -176,21 +192,56 @@ export default function AboutMe() {
           ))}
         </div>
       </div>
+
       <h2 className="section-title">{t("about.technologies")}</h2>
-      <div className="tech-grid">
-        {technologiesBoxes.map((boxIndex) => (
-          <div key={boxIndex} className="tech-box">
-            {boxIndex < 2 && (
-              <div className="tech-icon-content">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M23.15 2.587L18.21.21a1.494 1.494 0 0 0-1.705.29l-9.46 8.63-4.12-3.128a.999.999 0 0 0-1.276.057L.327 7.261A1 1 0 0 0 .326 8.74L3.899 12 .326 15.26a1 1 0 0 0 .001 1.479L1.65 17.94a.999.999 0 0 0 1.276.057l4.12-3.128 9.46 8.63a1.492 1.492 0 0 0 1.704.29l4.942-2.377A1.5 1.5 0 0 0 24 20.06V3.939a1.5 1.5 0 0 0-.85-1.352zm-5.146 14.861L10.826 12l7.178-5.448v10.896z" />
-                </svg>
-                <span className="tech-title">VS Code</span>
-                <span className="tech-sub">Code Editor</span>
+      <div
+        className="tech-marquee"
+        onMouseEnter={(e) => {
+          e.currentTarget
+            .getAnimations({ subtree: true })
+            .forEach((anim) => anim.updatePlaybackRate(0.3));
+        }}
+        onMouseLeave={(e) => {
+          e.currentTarget
+            .getAnimations({ subtree: true })
+            .forEach((anim) => anim.updatePlaybackRate(1));
+        }}
+      >
+        <div className="tech-row">
+          <div className="tech-track scroll-left">
+            {[...FIRST_ROW_TECH, ...FIRST_ROW_TECH].map((tech, index) => (
+              <div key={`row1-${tech.name}-${index}`} className="tech-box">
+                <div className="tech-icon-content">
+                  <img
+                    src={getIcon(tech.icon)}
+                    alt={tech.name}
+                    className="tech-svg"
+                  />
+                  <span className="tech-title">{tech.name}</span>
+                  <span className="tech-sub">{tech.category}</span>
+                </div>
               </div>
-            )}
+            ))}
           </div>
-        ))}
+        </div>
+
+        <div className="tech-row">
+          <div className="tech-track scroll-right">
+            {[...SECOND_ROW_TECH, ...SECOND_ROW_TECH].map((tech, index) => (
+              <div key={`row2-${tech.name}-${index}`} className="tech-box">
+                <div className="tech-icon-content">
+                  <img
+                    src={getIcon(tech.icon)}
+                    alt={tech.name}
+                    className="tech-svg"
+                  />
+                  <span className="tech-title">{tech.name}</span>
+                  <span className="tech-sub">{tech.category}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

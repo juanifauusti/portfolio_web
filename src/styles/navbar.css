@@ -45,6 +45,15 @@
   box-shadow: none;
 }
 
+.light .logo-circle,
+.light .logo-circle:hover,
+.light .logo-circle:focus,
+.light .logo-circle:active {
+  background-color: #7d91b0;
+  color: #f6f1f5;
+  -webkit-text-stroke: 0.5px #f6f1f5;
+}
+
 .logo-circle:hover {
   opacity: 0.8;
 }
@@ -117,14 +126,22 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background-color 0.3s ease;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 0 4px 1px rgba(146, 163, 188, 1);
   position: relative;
   z-index: 1500;
 }
 
 .icon-btn:hover {
   background-color: var(--second-button);
+}
+
+.light .icon-btn,
+.light .icon-btn:hover,
+.light .icon-btn:focus,
+.light .icon-btn:active {
+  background-color: #59406f;
+  box-shadow: 0 0 4px 1px rgba(89, 64, 111, 1);
 }
 
 .icon-btn .dot {

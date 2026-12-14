@@ -1,85 +1,103 @@
-{
-    "tosty": {
-        "title": "Tosty - Mobile App",
-        "date": "March 2025 - Present",
-        "description": "Android application that transforms screen time reduction into a playful experience to combat excessive screen time.",
-        "problem": "Compulsive device use generates stress, anxiety, and deteriorates attention span and emotional regulation, especially in adolescents.",
-        "solution": "A system based on self-regulation and gamification where the well-being of a virtual pet strictly depends on compliance with the time limits set by the user.",
-        "features": [
-            "Virtual pet with visual health states",
-            "Real-time usage tracking via native modules",
-            "Internal economy system with coins, store, and skins",
-            "Daily missions, achievements, and streak system",
-            "Social functionality for joint missions with friends",
-            "Detailed usage history in a calendar",
-            "Limit reminder notifications"
-        ],
-        "challenges": "The biggest challenges were related to utilizing background processes without affecting app performance, implementing mobile usage tracking, and finding an aesthetic that was attractive, unique, and friendly.",
-        "QADescription": "To ensure the stability of Tosty, I led the technical validation process, ensuring that each feature meets the defined acceptance criteria in the roadmap.",
-        "QAPoints": [
-            "API Testing: Validation of endpoints and data flows using Postman to ensure the integrity of communication between frontend and backend.",
-            "Functional Testing: Execution of manual test plans on critical components of the mobile and web application.",
-            "Log Analysis: Monitoring of console and developer tools for proactive detection and debugging of logic errors.",
-            "Requirements Validation: Systematic control of project progress against technical roadmap milestones."
-        ]
-    },
-    "porlasfamilias": {
-        "title": "Landing Page - Freelance Project",
-        "date": "February 2026 - Present",
-        "description": "Professional landing page for a consulting firm focused on client acquisition and digital presence.",
-        "problem": "The consulting firm lacked a digital platform to centralize its services, present its professional team, and provide confidence to families in complex legal processes.",
-        "solution": "Development of a modern and empathetic interface that organizes intervention categories, presents detailed professional profiles, and facilitates direct contact through integrated forms.",
-        "features": [
-            "Optimized responsive design",
-            "Interactive services section",
-            "Intuitive navigation focused on user experience",
-            "Interactive modals for detailed information"
-        ],
-        "challenges": "The biggest challenge was balancing a modern aesthetic with the sobriety and trust required for a family counseling service, as well as ensuring perfect adaptability across all devices.",
-        "QADescription": "The QA approach in this project was to ensure an impeccable user experience and smooth navigation, guaranteeing that the landing page meets design and accessibility standards.",
-        "QAPoints": [
-            "Cross-Browser Testing: Verification of visualization and functionality across different browsers.",
-            "Responsive Testing: Validation of the layout across multiple resolutions and mobile devices.",
-            "Usability Testing: Evaluation of the navigation flow to ensure users can access key information without friction.",
-            "Visual Regression: Assurance that the final implementation matches exactly with the Figma designs."
-        ]
-    },
-    "task-management": {
-        "title": "Task Management App",
-        "date": "March 2026 - Present",
-        "description": "Full Stack project developed to demonstrate technical competence in integrating a modern .NET and React ecosystem.",
-        "problem": "The need to validate the architecture of an SPA connected to a robust backend, managing asynchronous operations, real persistence, and deployment across different production environments.",
-        "solution": "Development of a RESTful API with ASP.NET Core and Entity Framework, integrated with a PostgreSQL database in Supabase. The React frontend efficiently manages the state to offer a fluid experience.",
-        "features": [
-            "Complete task management (Create, Read, Update, Delete)",
-            "Implementation of clean architecture in the backend",
-            "Dynamic filters by task status (Pending and Completed)",
-            "Modern, responsive, and minimalist user interface focusing on UX",
-            "Asynchronous API consumption with Axios",
-            "Relational database integrated with Entity Framework Core"
-        ],
-        "challenges": "The main challenges included configuring CORS for secure communication between Vercel and Render, and orchestrating automatic migrations in a cloud PostgreSQL database environment."
 
-    },
-    "chatbot": {
-        "title": "AI Assistant with website context",
-        "date": "March 2026",
-        "description": "Intelligent chatbot designed to integrate into websites, capable of answering specific questions based on the provided site content using semantic search.",
-        "problem": "Generic AI models often hallucinate or lack knowledge of specific business data. A solution was needed for the assistant to respond only with real and updated client information.",
-        "solution": "I implemented a RAG system using C# and the Cohere API. The system pre-processes the site content into vectorized 'chunks' and searches for the most relevant fragment using Cosine Similarity before generating the final response.",
-        "features": [
-            "Semantic search",
-            "Seamless integration with Supabase database",
-            "Lightweight widget in native HTML/JavaScript for easy integration",
-            "Scalable architecture deployed on Render"
-        ],
-        "challenges": "The biggest challenge was the technical migration of the AI engine from Gemini to Cohere mid-development, which involved rewriting the vector normalization logic, adjusting system prompts (preambles), and ensuring the frontend widget maintained low latency after the infrastructure change.",
-        "QADescription": "In an AI system, QA is critical. My role was to validate that the assistant does not 'hallucinate' and that the semantic search returns precise results based on the real context.",
-        "QAPoints": [
-            "Data Integrity Validation: Tests on the vector search engine to ensure correct information retrieval.",
-            "Prompt Testing: Refinement and testing of system prompts to guarantee coherent and safe responses.",
-            "Integration Tests: Validation of the connection between the frontend widget and the backend on Render after the infrastructure migration.",
-            "Latency Analysis: Performance tests to measure response times of the model after changes in the AI parameters."
-        ]
-    }
+{
+  "tosty": {
+    "title": "Tosty",
+    "subtitle": "Mobile App · Development & Product Management",
+    "date": "March 2025 - Present",
+    "description": "Mobile application that promotes healthy digital habits through a virtual pet whose well-being is linked to the user's device usage time.",
+    "problem": "Excessive smartphone use can affect concentration and make it difficult to regulate screen time. Tosty aims to address this issue through an interactive experience that encourages more mindful digital habits.",
+    "solution": "Development of a gamified self-regulation application where users set screen time limits and take care of a virtual pet whose well-being depends on meeting those goals.",
+    "features": [
+      "Virtual pet with different visual states based on usage habits",
+      "App usage time tracking",
+      "Screen time limit configuration and tracking",
+      "Reward system with virtual coins, a store, and skins",
+      "Missions and achievements to encourage healthy habits",
+      "Social features to interact and complete missions with friends",
+      "Notifications related to user-defined limits and goals"
+    ],
+    "challenges": "One of the main challenges was integrating device usage tracking and managing the information required to update the pet's status. Developing an attractive and friendly visual identity that aligned with the digital wellness concept was also an important part of the process.",
+    "QADescription": "I participated in the functional validation of the application and its services, verifying feature behavior and communication between the frontend and backend.",
+    "QAPoints": [
+      "API Testing: Validation of endpoints and responses using Postman.",
+      "Functional Testing: Verification of key navigation flows, screen time limits, missions, and rewards.",
+      "Data Validation: Verification of data persistence and updates in SQL Server.",
+      "Bug Detection: Identification and tracking of inconsistencies during application testing.",
+      "Requirements Validation: Tracking features and deliverables against the project's objectives."
+    ]
+  },
+  "porlasfamilias": {
+    "title": "Por las Familias",
+    "subtitle": "Web Development · Freelance Project",
+    "date": "March 2026 - Present",
+    "description": "Development of an institutional website for a consulting firm specializing in family support and advisory services.",
+    "problem": "The consulting firm needed to strengthen its digital presence and establish a platform to showcase its services, introduce its professional team, and facilitate contact with potential clients.",
+    "solution": "Development of an institutional website with a clear and professional interface, designed to communicate the firm's services and provide easy access to relevant information and contact channels.",
+    "features": [
+      "Responsive design adapted to different devices",
+      "Professional services presentation and organization",
+      "Professional team presentation section",
+      "Interactive components and informational modals",
+      "CMS integration for content management",
+      "Metadata and SEO structure optimization",
+      "Contact forms and communication channels"
+    ],
+    "challenges": "The main challenge was finding a balance between a modern aesthetic and a professional, approachable visual identity. It was also important to ensure an accurate implementation of the design, maintain intuitive navigation, and make future content updates easier.",
+    "QADescription": "I performed tests and validations to ensure the website's functionality, responsiveness across different devices, and consistency between the design and its implementation.",
+    "QAPoints": [
+      "Responsive Testing: Verification of the layout across different screen resolutions and devices.",
+      "Cross-Browser Testing: Validation of functionality and visual consistency across different browsers.",
+      "Functional Testing: Validation of links, forms, navigation, and interactive components.",
+      "Visual Validation: Comparison of the implementation against the reference designs in Figma.",
+      "SEO: Review of metadata, sitemap, and search engine configuration."
+    ]
+  },
+  "task-management": {
+    "title": "Task Management",
+    "subtitle": "Full Stack Web Application",
+    "date": "March 2026 - Present",
+    "description": "Full Stack web application for task management, developed as a practical project to integrate technologies from the .NET and React ecosystems.",
+    "problem": "Task management requires a tool that allows users to organize activities, track their status, and keep information up to date through a simple and accessible interface.",
+    "solution": "Development of an application with a React frontend and an ASP.NET Core backend. Communication is handled through a REST API, while data persistence is managed using Entity Framework Core and PostgreSQL.",
+    "features": [
+      "Task management through CRUD operations",
+      "Task creation, editing, and deletion",
+      "Task visualization and filtering by status",
+      "Data persistence in a relational database",
+      "Frontend-backend communication through a REST API",
+      "Responsive interface with intuitive navigation"
+    ],
+    "challenges": "One of the main challenges was configuring communication between different deployment environments, particularly the CORS policy between the frontend and backend. I also worked on configuring the PostgreSQL connection and managing database migrations with Entity Framework Core.",
+    "QADescription": "The testing process focused on verifying task management operations and ensuring proper communication between the application's components.",
+    "QAPoints": [
+      "API Testing: Verification of CRUD operations and endpoint responses.",
+      "Functional Testing: Validation of task creation, editing, deletion, and filtering.",
+      "Persistence Validation: Verification that changes are correctly reflected in the database.",
+      "Integration Testing: Validation of communication between React and ASP.NET Core."
+    ]
+  },
+  "chatbot": {
+    "title": "AI Assistant",
+    "subtitle": "Web Chatbot · Retrieval-Augmented Generation (RAG)",
+    "date": "March 2026",
+    "description": "Prototype of a conversational assistant that can be integrated into websites and answer questions using specific content provided as context.",
+    "problem": "Chatbots based solely on language models may generate inaccurate responses or lack specific information about a website or business. The goal was to develop an alternative that grounds its answers in previously provided information.",
+    "solution": "Implementation of a prototype based on Retrieval-Augmented Generation (RAG), using C# and the Cohere API. The system processes content into chunks, generates embeddings, and retrieves relevant information through similarity search to provide context for response generation.",
+    "features": [
+      "Semantic search over previously processed content",
+      "Contextual response generation using AI",
+      "Integration with Cohere services",
+      "Information and data persistence with Supabase",
+      "Chat widget developed with HTML and JavaScript",
+      "C# backend deployed on Render"
+    ],
+    "challenges": "The main challenge was understanding and implementing the information retrieval process using embeddings and connecting it to response generation. I also worked on integrating the Cohere API and adapting the widget to communicate properly with the backend.",
+    "QADescription": "Testing focused on verifying the retrieval of relevant information and the consistency of generated responses based on the available content.",
+    "QAPoints": [
+      "Semantic Search Testing: Verification of retrieved results across different queries.",
+      "Context Validation: Verification that responses use the provided information as context.",
+      "Prompt Testing: Refinement of instructions to improve response relevance and consistency.",
+      "Integration Testing: Verification of communication between the widget, backend, and AI services."
+    ]
+  }
 }

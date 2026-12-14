@@ -60,5 +60,28 @@
       }
     },
     "technologies": "Technologies"
+  },
+  "projects_section": {
+    "title": "My Latest Projects",
+    "subtitle": "I have worked on different projects ranging from websites to mobile applications",
+    "view_project": "View project",
+    "view_more": "View more projects"
+  },
+  "all_projects": {
+    "back": "Back to Home",
+    "title": "All My Projects",
+    "subtitle": "Explore the full list of web, mobile, and AI applications I have developed"
+  },
+  "project_detail": {
+    "not_found": "Project not found",
+    "go_live": "Go to project",
+    "view_github": "View on GitHub",
+    "download_docs": "Download documentation",
+    "problem_title": "The Problem",
+    "solution_title": "The Solution",
+    "features_title": "Key Features",
+    "challenges_title": "Challenges",
+    "qa_title": "Quality Assurance & QA Strategy"
   }
+  
 }

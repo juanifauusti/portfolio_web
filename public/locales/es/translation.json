@@ -64,5 +64,27 @@
       "title": "Habilidades",
       "description": "Tengo experiencia trabajando con tecnologías como React, Node.js, Express, MongoDB y SQL. También tengo conocimientos en HTML, CSS y JavaScript. Me gusta aprender nuevas tecnologías y mejorar mis habilidades constantemente."
     }
+  },
+  "projects_section": {
+    "title": "Mis últimos proyectos",
+    "subtitle": "He trabajado en diferentes proyectos desde páginas web hasta aplicaciones móviles",
+    "view_project": "Ver proyecto",
+    "view_more": "Ver más proyectos"
+  },
+  "all_projects": {
+    "back": "Volver al inicio",
+    "title": "Todos mis proyectos",
+    "subtitle": "Explorá la lista completa de aplicaciones web, móviles y de IA que desarrollé"
+  },
+  "project_detail": {
+    "not_found": "Proyecto no encontrado",
+    "go_live": "Ir a proyecto",
+    "view_github": "Ver en GitHub",
+    "download_docs": "Descargar documentación",
+    "problem_title": "El Problema",
+    "solution_title": "La Solución",
+    "features_title": "Características Principales",
+    "challenges_title": "Desafíos",
+    "qa_title": "Estrategia de Calidad & QA"
   }
 }
