@@ -227,6 +227,25 @@
   transform: translateY(-2px);
 }
 
+.detail-header .detail-role {
+  align-self: flex-start;
+  max-width: 100%;
+  box-sizing: border-box;
+  font-family: var(--font-navbar);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.03em;
+  color: var(--details);
+  background-color: rgba(154, 114, 176, 0.14);
+  border: 1px solid rgba(154, 114, 176, 0.45);
+  border-left: 3px solid var(--details);
+  border-radius: 8px;
+  padding: 7px 14px;
+  margin: 2px 0;
+  box-shadow: 0 4px 14px rgba(24, 13, 53, 0.25);
+}
+
 .detail-technologies {
   display: flex;
   flex-wrap: wrap;

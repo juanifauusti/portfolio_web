@@ -1,4 +1,3 @@
-
 {
   "tosty": {
     "title": "Tosty",
@@ -7,6 +6,15 @@
     "description": "Mobile application that promotes healthy digital habits through a virtual pet whose well-being is linked to the user's device usage time.",
     "problem": "Excessive smartphone use can affect concentration and make it difficult to regulate screen time. Tosty aims to address this issue through an interactive experience that encourages more mindful digital habits.",
     "solution": "Development of a gamified self-regulation application where users set screen time limits and take care of a virtual pet whose well-being depends on meeting those goals.",
+    "role": "Project Manager · Frontend Developer · QA",
+    "responsibilities": [
+      "Project Management: Coordinated a four-member team, organized tasks, and tracked project progress and deliverables using Trello.",
+      "Planning & Documentation: Contributed to requirements analysis, feature definition, project documentation, and roadmap planning.",
+      "Frontend Development: Developed mobile app features and user interfaces using React Native, Expo, and JavaScript.",
+      "QA & Testing: Participated in functional testing, API testing with Postman, and data persistence validation.",
+      "Product & UI Design: Contributed to the product's visual identity and user interface design.",
+      "Team Collaboration: Coordinated collaborative work and monitored progress throughout the different stages of development."
+    ],
     "features": [
       "Virtual pet with different visual states based on usage habits",
       "App usage time tracking",
@@ -33,6 +41,15 @@
     "description": "Development of an institutional website for a consulting firm specializing in family support and advisory services.",
     "problem": "The consulting firm needed to strengthen its digital presence and establish a platform to showcase its services, introduce its professional team, and facilitate contact with potential clients.",
     "solution": "Development of an institutional website with a clear and professional interface, designed to communicate the firm's services and provide easy access to relevant information and contact channels.",
+    "role": "Full Stack Developer · Business Analysis & UI/UX Design",
+    "responsibilities": [
+      "Web Development: Developed the institutional website using Next.js, React, TypeScript, HTML, and CSS.",
+      "UI Implementation: Implemented interfaces based on Figma designs, focusing on visual consistency and responsive design.",
+      "CMS Integration: Integrated Sanity CMS to make website content easier to manage and update.",
+      "SEO Optimization: Configured metadata, sitemaps, and indexing tools to improve the website's search engine visibility.",
+      "Deployment & Maintenance: Managed deployment through Vercel, performed functionality testing, and provided ongoing technical support.",
+      "Client Communication: Managed requirements and tracked project progress through direct communication with the client."
+    ],
     "features": [
       "Responsive design adapted to different devices",
       "Professional services presentation and organization",
@@ -99,5 +116,22 @@
       "Prompt Testing: Refinement of instructions to improve response relevance and consistency.",
       "Integration Testing: Verification of communication between the widget, backend, and AI services."
     ]
+  },
+  "prograInicial": {
+    "title": "Movie Voting Analysis",
+    "subtitle": "Console Application · Academic Project",
+    "date": "November 2026",
+    "description": "A console application developed in C to record and analyze voting results for a catalog of up to 100 movies over a twelve-week period.",
+    "problem": "The program needed to process votes entered in no particular order, associate them with a movie catalog, and generate statistical information about the results.",
+    "solution": "Developed a program using arrays and matrices to store movie data and count votes by week, generating reports based on the processed information.",
+    "features": [
+      "Movie data entry and validation",
+      "Duplicate and non-existent movie code validation",
+      "Vote registration and counting by movie and week",
+      "Weekly voting reports for each movie",
+      "Identification of movies with no recorded votes",
+      "Identification of the most-voted movies each week, including ties"
+    ],
+    "challenges": "The main challenge was organizing and processing votes entered in no particular order while matching each record to the corresponding movie. The project also involved implementing search algorithms, input validation, and weekly maximum calculations while accounting for tied results."
   }
 }

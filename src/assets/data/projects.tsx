@@ -7,6 +7,7 @@ import tosty2 from "../../assets/images/tosty2.jpeg";
 import tosty3 from "../../assets/images/tosty3.jpeg";
 import tosty4 from "../../assets/images/tosty4.jpeg";
 import tosty5 from "../../assets/images/tosty5.jpeg";
+import projectc from "../../assets/images/progra_inicial.png";
 
 export interface Project {
   id: string;
@@ -72,4 +73,19 @@ export const projectList: Project[] = [
     live: "https://website-chatbot-juana.vercel.app",
     downloadUrl: null,
   },
+  {
+  id: "prograInicial",
+  technologies: [
+    "C",
+    "Structured Programming",
+    "Arrays and Matrices",
+    "Functions",
+    "Sequential Search",
+    "Data Validation",
+  ],
+  image: projectc,
+  github: "https://github.com/juanifauusti/movie-voting-analysis-c",
+  live: null,
+  downloadUrl: null,
+},
 ];

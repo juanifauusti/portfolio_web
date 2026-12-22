@@ -27,6 +27,18 @@ export default function ProjectDetail() {
   const mainImage = galleryImages[0];
   const extraImages = galleryImages.slice(1);
 
+  const role = t(`projects:${project.id}.role`, {
+    defaultValue: "",
+  });
+
+  const rawResponsibilities = t(`projects:${project.id}.responsibilities`, {
+    returnObjects: true,
+    defaultValue: [],
+  });
+  const responsibilities = Array.isArray(rawResponsibilities)
+    ? (rawResponsibilities as string[])
+    : [];
+
   const qaDescription = t(`projects:${project.id}.QADescription`, {
     defaultValue: "",
   });
@@ -34,14 +46,9 @@ export default function ProjectDetail() {
   return (
     <div className="project-detail fade-in">
       <nav className="detail-breadcrumb" aria-label="Breadcrumb">
-        <Link to="/" className="breadcrumb-back">
-          ← {t("translation:project_detail.back", { defaultValue: "Back" })}
+        <Link to="/projects" className="breadcrumb-back">
+          ← {t("translation:navbar.projects")}
         </Link>
-        <Link to="/projects" className="breadcrumb-link">
-          {t("translation:navbar.projects")}
-        </Link>
-        <span className="breadcrumb-sep">→</span>
-        <span className="breadcrumb-current">{shortTitle}</span>
       </nav>
 
       {hasCarousel ? (
@@ -87,6 +94,7 @@ export default function ProjectDetail() {
         <div className="detail-header">
           <h1>{displayTitle}</h1>
           <p className="detail-date">{t(`projects:${project.id}.date`)}</p>
+          {role && <p className="detail-role">{role}</p>}
           <p className="detail-description">
             {t(`projects:${project.id}.description`)}
           </p>
@@ -149,6 +157,21 @@ export default function ProjectDetail() {
           <h2>{t("translation:project_detail.solution_title")}</h2>
           <p>{t(`projects:${project.id}.solution`)}</p>
         </section>
+
+        {responsibilities.length > 0 && (
+          <section className="responsibilities-section">
+            <h2>
+              {t("translation:project_detail.responsibilities_title", {
+                defaultValue: "Responsabilidades",
+              })}
+            </h2>
+            <ul>
+              {responsibilities.map((item, index) => (
+                <li key={index}>{item}</li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <section>
           <h2>{t("translation:project_detail.features_title")}</h2>

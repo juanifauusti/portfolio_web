@@ -6,6 +6,15 @@
     "description": "Aplicación móvil que promueve hábitos digitales saludables mediante una mascota virtual cuya evolución está vinculada al tiempo de uso del dispositivo.",
     "problem": "El uso excesivo del celular puede afectar la concentración y dificultar la autorregulación del tiempo frente a la pantalla. Tosty busca abordar esta problemática mediante una experiencia interactiva que incentive hábitos de uso más conscientes.",
     "solution": "Desarrollo de una aplicación basada en la gamificación y la autorregulación, donde los usuarios establecen límites de uso y cuidan una mascota virtual cuyo bienestar depende del cumplimiento de esos objetivos.",
+    "role": "Project Manager · Frontend Developer · QA",
+    "responsibilities": [
+      "Project Management: Coordinación de un equipo de cuatro integrantes, organización de tareas y seguimiento de entregas mediante Trello.",
+      "Planning & Documentation: Participación en el análisis de requerimientos, definición de funcionalidades, documentación y planificación del roadmap.",
+      "Frontend Development: Desarrollo de funcionalidades e interfaces de la aplicación móvil utilizando React Native, Expo y JavaScript.",
+      "QA & Testing: Validación funcional de la aplicación, pruebas de APIs mediante Postman y verificación de la persistencia de datos.",
+      "Product & UI Design: Colaboración en la identidad visual del producto y diseño de elementos de interfaz.",
+      "Team Collaboration: Coordinación del trabajo colaborativo y seguimiento de avances durante las distintas etapas del desarrollo."
+    ],
     "features": [
       "Mascota virtual con diferentes estados visuales según los hábitos de uso",
       "Seguimiento del tiempo de uso de aplicaciones",
@@ -32,6 +41,15 @@
     "description": "Desarrollo de un sitio web institucional para una consultora especializada en acompañamiento y asesoramiento a familias.",
     "problem": "La consultora necesitaba fortalecer su presencia digital y contar con un espacio donde presentar sus servicios, dar a conocer a su equipo profesional y facilitar el contacto con potenciales clientes.",
     "solution": "Desarrollo de un sitio web institucional con una interfaz clara y profesional, orientada a comunicar los servicios de la consultora y facilitar el acceso a la información y los canales de contacto.",
+    "role": "Full Stack Developer · Análisis Funcional y Diseño UI/UX.",
+    "responsibilities": [
+      "Web Development: Desarrollo integral del sitio web institucional utilizando Next.js, React, TypeScript, HTML y CSS.",
+      "UI Implementation: Implementación de interfaces a partir de diseños y prototipos en Figma, priorizando la fidelidad visual y el diseño responsive.",
+      "CMS Integration: Integración de Sanity CMS para facilitar la gestión y actualización de contenidos.",
+      "SEO Optimization: Configuración de metadatos, sitemap y herramientas de indexación para mejorar la visibilidad del sitio en buscadores.",
+      "Deployment & Maintenance: Configuración del despliegue mediante Vercel, pruebas de funcionamiento y soporte técnico continuo.",
+      "Client Communication: Gestión de requerimientos y seguimiento de avances en comunicación directa con el cliente."
+    ],
     "features": [
       "Diseño responsive adaptable a distintos dispositivos",
       "Presentación y organización de servicios profesionales",
@@ -98,5 +116,22 @@
       "Prompt Testing: Ajuste de instrucciones para mejorar la relevancia y coherencia de las respuestas.",
       "Pruebas de integración: Verificación de la comunicación entre el widget, el backend y los servicios de IA."
     ]
+  },
+  "prograInicial": {
+    "title": "Análisis de Votación de Películas",
+    "subtitle": "Aplicación de consola · Proyecto académico",
+    "date": "Noviembre 2026",
+    "description": "Programa de consola desarrollado en C para registrar y analizar las votaciones de un catálogo de hasta 100 películas durante un período de doce semanas.",
+    "problem": "Se necesitaba procesar registros de votos ingresados sin un orden determinado, relacionarlos con un catálogo de películas y obtener información estadística sobre los resultados.",
+    "solution": "Desarrollo de un programa que utiliza vectores y matrices para almacenar los datos de las películas y contabilizar los votos por semana, generando informes a partir de la información procesada.",
+    "features": [
+      "Carga y validación de datos de películas",
+      "Control de códigos duplicados e inexistentes",
+      "Registro y contabilización de votos por película y semana",
+      "Listado de películas con sus respectivos votos semanales",
+      "Identificación de películas sin votos registrados",
+      "Determinación de las películas más votadas de cada semana, contemplando empates"
+    ],
+    "challenges": "El principal desafío fue organizar y procesar los votos ingresados sin un orden determinado, relacionando cada registro con la película correspondiente. También fue necesario implementar búsquedas, validaciones y cálculos de máximos semanales, contemplando la posibilidad de resultados empatados."
   }
 }
